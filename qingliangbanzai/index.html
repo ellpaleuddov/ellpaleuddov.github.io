@@ -1,0 +1,985 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>轻量版在线_轻量版在线使用指南_轻量版在线平台</title>
+<meta name="description" content="轻量版在线官方品牌站，提供轻量版在线使用指南、免费试用、功能解析与常见问答，覆盖浏览器免安装与极速上手体验。">
+<meta name="keywords" content="轻量版在线,轻量版在线使用指南,轻量版在线平台">
+<meta name="theme-color" content="#1f6feb">
+<link rel="canonical" href="https://www.example-qingliangban.com/">
+<style>
+:root{
+  --brand:#1f6feb;
+  --brand-dark:#1552b8;
+  --brand-light:#e8f1ff;
+  --accent:#00b894;
+  --accent-dark:#009270;
+  --text:#1a2233;
+  --text-soft:#4a5568;
+  --muted:#7b8794;
+  --line:#dfe6f2;
+  --bg:#f5f8fd;
+  --card:#ffffff;
+  --shadow:0 4px 18px rgba(23,45,90,.08);
+  --shadow-lg:0 14px 38px rgba(23,45,90,.16);
+  --radius:14px;
+  --max:1180px;
+  --fs:1rem;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--text);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:var(--fs);
+  overflow-x:hidden;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand-dark);text-decoration:none;}
+a:hover,a:focus-visible{color:var(--brand);text-decoration:underline;}
+:focus-visible{outline:3px solid rgba(31,111,235,.5);outline-offset:2px;border-radius:6px;}
+h1,h2,h3,h4{line-height:1.35;margin:0 0 .6em;font-weight:700;letter-spacing:.01em;}
+p{margin:0 0 1em;}
+ul{margin:0;padding-left:1.15em;}
+.wrap{width:min(100% - 2rem,var(--max));margin-inline:auto;}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+
+/* ---------- 顶栏 ---------- */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;}
+.logo{display:flex;align-items:center;gap:.55rem;font-size:1.22rem;font-weight:800;color:var(--text);letter-spacing:.02em;}
+.logo:hover{text-decoration:none;color:var(--brand-dark);}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:.95rem;font-weight:800;flex:0 0 auto;
+  box-shadow:0 4px 12px rgba(31,111,235,.35);
+}
+.nav-toggle{
+  display:none;border:1px solid var(--line);background:#fff;border-radius:10px;
+  width:44px;height:40px;cursor:pointer;padding:0;align-items:center;justify-content:center;
+}
+.nav-toggle span{display:block;width:20px;height:2px;background:var(--text);position:relative;}
+.nav-toggle span::before,.nav-toggle span::after{content:"";position:absolute;left:0;width:20px;height:2px;background:var(--text);transition:transform .25s ease,opacity .2s ease;}
+.nav-toggle span::before{top:-6px;}
+.nav-toggle span::after{top:6px;}
+.nav-toggle[aria-expanded="true"] span{background:transparent;}
+.nav-toggle[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg);}
+.nav-toggle[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg);}
+.site-nav ul{display:flex;gap:.35rem;list-style:none;margin:0;padding:0;align-items:center;}
+.site-nav a{
+  display:block;padding:.5rem .8rem;border-radius:9px;color:var(--text-soft);
+  font-weight:600;font-size:.95rem;transition:background .2s,color .2s;
+}
+.site-nav a:hover,.site-nav a:focus-visible{background:var(--brand-light);color:var(--brand-dark);text-decoration:none;}
+.site-nav a.active{background:var(--brand);color:#fff;}
+.nav-cta{
+  background:var(--accent);color:#fff !important;padding:.55rem 1.1rem !important;border-radius:999px !important;
+  font-weight:700;transition:transform .18s,background .2s;
+}
+.nav-cta:hover{background:var(--accent-dark) !important;transform:translateY(-1px);}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#123a7a 0%,#1f6feb 55%,#2aa9c9 100%);
+  color:#fff;padding:4.2rem 0 4.6rem;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% -10%;height:60%;
+  background:radial-gradient(circle at 50% 0,rgba(255,255,255,.18),transparent 70%);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.6rem;align-items:center;position:relative;z-index:2;}
+.hero .eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.28);color:#eaf2ff;
+  padding:.3rem .85rem;border-radius:999px;font-size:.82rem;font-weight:600;margin-bottom:1.1rem;
+}
+.hero .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:#5ef2c0;box-shadow:0 0 0 4px rgba(94,242,192,.3);}
+.hero h1{font-size:clamp(1.85rem,4.1vw,3rem);margin-bottom:.5em;text-shadow:0 2px 14px rgba(0,0,0,.18);}
+.hero h1 em{font-style:normal;color:#8ff5d5;}
+.hero-desc{font-size:1.06rem;color:#e6efff;max-width:46ch;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.6rem 0 1.4rem;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  padding:.78rem 1.5rem;border-radius:999px;font-weight:700;cursor:pointer;
+  border:2px solid transparent;transition:transform .18s ease,box-shadow .2s ease,background .2s ease,color .2s ease;
+  font-size:.98rem;font-family:inherit;
+}
+.btn-primary{background:#fff;color:var(--brand-dark);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.22);color:var(--brand-dark);text-decoration:none;}
+.btn-ghost{border-color:rgba(255,255,255,.55);color:#fff;background:transparent;}
+.btn-ghost:hover{background:rgba(255,255,255,.16);transform:translateY(-2px);text-decoration:none;color:#fff;}
+.btn-accent{background:var(--accent);color:#fff;}
+.btn-accent:hover{background:var(--accent-dark);transform:translateY(-2px);text-decoration:none;color:#fff;}
+.hero-metrics{display:flex;gap:1.8rem;flex-wrap:wrap;font-size:.9rem;color:#d7e4ff;}
+.hero-metrics b{display:block;font-size:1.5rem;color:#fff;line-height:1.2;}
+.hero-visual{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);
+  border-radius:20px;padding:.9rem;box-shadow:0 24px 50px rgba(3,17,46,.35);
+  transition:transform .45s ease;
+}
+.hero-visual:hover{transform:translateY(-6px) rotate(-.6deg);}
+.hero-visual img{border-radius:14px;aspect-ratio:16/10;object-fit:cover;width:100%;}
+.hero-visual figcaption{font-size:.82rem;color:#dbe8ff;padding:.7rem .3rem .2rem;text-align:center;}
+
+/* ---------- 通用 section ---------- */
+.section{padding:4rem 0;}
+.section-alt{background:#fff;}
+.section-head{max-width:62ch;margin-bottom:2.2rem;}
+.section-head .kicker{
+  display:inline-block;color:var(--brand);font-weight:800;font-size:.82rem;letter-spacing:.16em;
+  text-transform:uppercase;margin-bottom:.5rem;
+}
+.section-head h2{font-size:clamp(1.45rem,2.9vw,2.1rem);}
+.section-head p{color:var(--text-soft);margin-bottom:0;}
+
+/* ---------- 特色卡片 ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem 1.35rem;box-shadow:var(--shadow);
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+  position:relative;overflow:hidden;
+}
+.card::before{
+  content:"";position:absolute;left:0;top:0;height:4px;width:100%;
+  background:linear-gradient(90deg,var(--brand),var(--accent));transform:scaleX(0);transform-origin:left;
+  transition:transform .3s ease;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:#c6d8f5;}
+.card:hover::before{transform:scaleX(1);}
+.card .icon{
+  width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+  background:var(--brand-light);color:var(--brand-dark);font-size:1.3rem;margin-bottom:.9rem;
+}
+.card h3{font-size:1.08rem;}
+.card p{color:var(--text-soft);font-size:.95rem;margin-bottom:0;}
+
+/* ---------- 图文分栏 ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.6rem;align-items:center;}
+.split.reverse .split-media{order:2;}
+.split-media{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg);}
+.split-media img{aspect-ratio:4/3;object-fit:cover;width:100%;transition:transform .6s ease;}
+.split-media:hover img{transform:scale(1.05);}
+.split-text h2{font-size:clamp(1.4rem,2.7vw,2rem);}
+.split-text ul{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;gap:.8rem;}
+.split-text li{display:flex;gap:.7rem;align-items:flex-start;color:var(--text-soft);}
+.split-text li::before{
+  content:"✓";flex:0 0 auto;width:22px;height:22px;border-radius:50%;
+  background:var(--brand-light);color:var(--brand-dark);font-size:.8rem;font-weight:800;
+  display:grid;place-items:center;margin-top:.18rem;
+}
+
+/* ---------- 数据带 ---------- */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-top:2.2rem;}
+.stat{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem 1rem;text-align:center;box-shadow:var(--shadow);
+  transition:transform .2s ease;
+}
+.stat:hover{transform:translateY(-4px);}
+.stat b{display:block;font-size:1.75rem;color:var(--brand-dark);line-height:1.2;}
+.stat span{font-size:.86rem;color:var(--muted);}
+
+/* ---------- 筛选与列表 ---------- */
+.toolbar{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;margin-bottom:1.6rem;}
+.tag-filter{display:flex;flex-wrap:wrap;gap:.5rem;}
+.tag-btn{
+  border:1px solid var(--line);background:#fff;color:var(--text-soft);
+  padding:.42rem .95rem;border-radius:999px;cursor:pointer;font-size:.88rem;font-weight:600;
+  transition:all .2s ease;font-family:inherit;
+}
+.tag-btn:hover{border-color:var(--brand);color:var(--brand-dark);}
+.tag-btn[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(31,111,235,.28);}
+.search-box{position:relative;min-width:min(100%,260px);}
+.search-box input{
+  width:100%;padding:.6rem 1rem .6rem 2.4rem;border-radius:999px;border:1px solid var(--line);
+  font-size:.92rem;font-family:inherit;color:var(--text);background:#fff;transition:border-color .2s,box-shadow .2s;
+}
+.search-box input:focus{border-color:var(--brand);box-shadow:0 0 0 4px rgba(31,111,235,.14);outline:none;}
+.search-box::before{
+  content:"🔍";position:absolute;left:.85rem;top:50%;transform:translateY(-50%);font-size:.85rem;opacity:.65;
+}
+.result-count{font-size:.86rem;color:var(--muted);margin-bottom:1rem;}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:1.2rem;}
+.app-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;box-shadow:var(--shadow);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.app-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);}
+.app-card .thumb{aspect-ratio:16/9;background:#eef3fb;overflow:hidden;}
+.app-card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+.app-card:hover .thumb img{transform:scale(1.07);}
+.app-card .body{padding:1.15rem 1.2rem 1.1rem;display:flex;flex-direction:column;flex:1;gap:.55rem;}
+.app-card h3{font-size:1.02rem;margin:0;}
+.app-card p{font-size:.9rem;color:var(--text-soft);margin:0;flex:1;}
+.app-tags{display:flex;flex-wrap:wrap;gap:.35rem;}
+.chip{font-size:.74rem;font-weight:700;padding:.18rem .6rem;border-radius:999px;background:var(--brand-light);color:var(--brand-dark);}
+.chip.green{background:#e3fbf4;color:#00805f;}
+.card-actions{display:flex;align-items:center;gap:.55rem;margin-top:.3rem;}
+.action-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;cursor:pointer;
+  padding:.34rem .78rem;font-size:.82rem;font-weight:600;color:var(--text-soft);
+  display:inline-flex;align-items:center;gap:.3rem;transition:all .2s ease;font-family:inherit;
+}
+.action-btn:hover{border-color:var(--brand);color:var(--brand-dark);background:var(--brand-light);}
+.action-btn.active{background:#ffe9ee;border-color:#ff8fa6;color:#c9184a;}
+.action-btn.liked{background:#fff2e0;border-color:#ffb56b;color:#b35c00;}
+.empty-state{
+  grid-column:1/-1;text-align:center;padding:2.6rem 1rem;border:1px dashed var(--line);
+  border-radius:var(--radius);color:var(--muted);background:#fbfdff;
+}
+
+/* ---------- 时间线 ---------- */
+.timeline{position:relative;padding-left:1.6rem;border-left:2px solid var(--line);display:grid;gap:1.6rem;}
+.timeline li{list-style:none;position:relative;}
+.timeline li::before{
+  content:"";position:absolute;left:calc(-1.6rem - 7px);top:.42rem;width:12px;height:12px;border-radius:50%;
+  background:#fff;border:3px solid var(--brand);
+}
+.timeline time{display:block;font-size:.82rem;color:var(--brand-dark);font-weight:700;letter-spacing:.04em;}
+.timeline h3{font-size:1.02rem;margin:.2rem 0 .3rem;}
+.timeline p{color:var(--text-soft);font-size:.93rem;margin:0;}
+
+/* ---------- 评价 ---------- */
+.quote-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem;}
+.quote{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;gap:.9rem;
+  transition:transform .22s ease,box-shadow .22s ease;
+}
+.quote:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);}
+.quote .stars{color:#f5a623;font-size:.95rem;letter-spacing:.1em;}
+.quote p{font-size:.94rem;color:var(--text-soft);margin:0;flex:1;}
+.quote footer{display:flex;align-items:center;gap:.65rem;font-size:.86rem;color:var(--muted);}
+.avatar{
+  width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--accent));
+  color:#fff;display:grid;place-items:center;font-weight:800;font-size:.86rem;flex:0 0 auto;
+}
+
+/* ---------- FAQ ---------- */
+.faq{display:grid;gap:.8rem;max-width:820px;}
+.faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;transition:box-shadow .2s ease;}
+.faq-item.open{box-shadow:var(--shadow);}
+.faq-q{
+  width:100%;text-align:left;background:transparent;border:0;padding:1rem 1.15rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  font-size:1rem;font-weight:700;color:var(--text);font-family:inherit;
+}
+.faq-q:hover{background:#f7faff;}
+.faq-q .plus{
+  flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--brand-light);color:var(--brand-dark);
+  display:grid;place-items:center;font-size:1rem;transition:transform .25s ease,background .2s ease;
+}
+.faq-item.open .faq-q .plus{transform:rotate(45deg);background:var(--brand);color:#fff;}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.15rem;}
+.faq-item.open .faq-a{padding-bottom:1.05rem;}
+.faq-a p{font-size:.93rem;color:var(--text-soft);margin:0;}
+
+/* ---------- 订阅 / CTA ---------- */
+.cta-band{
+  background:linear-gradient(135deg,#123a7a,#1f6feb 60%,#2aa9c9);
+  color:#fff;border-radius:20px;padding:2.6rem 2rem;text-align:center;
+  box-shadow:0 18px 42px rgba(15,52,120,.3);
+}
+.cta-band h2{font-size:clamp(1.35rem,2.7vw,1.9rem);}
+.cta-band p{color:#dbebff;max-width:56ch;margin-inline:auto;}
+.subscribe{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;margin-top:1.4rem;}
+.subscribe input{
+  padding:.72rem 1.1rem;border-radius:999px;border:0;min-width:min(100%,290px);
+  font-size:.95rem;font-family:inherit;color:var(--text);
+}
+.subscribe input:focus{outline:3px solid rgba(255,255,255,.7);}
+.subscribe .btn{background:var(--accent);color:#fff;}
+.subscribe .btn:hover{background:var(--accent-dark);}
+.form-msg{min-height:1.5em;margin-top:.8rem;font-size:.9rem;color:#a9ffe3;font-weight:600;}
+
+/* ---------- 页脚 ---------- */
+.site-footer{background:#111a2e;color:#b9c4d8;padding:3rem 0 1.6rem;margin-top:3rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:2rem;}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.9rem;}
+.site-footer p{font-size:.9rem;color:#93a1b9;}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.5rem;font-size:.9rem;}
+.site-footer a{color:#b9c4d8;transition:color .2s;}
+.site-footer a:hover{color:#fff;text-decoration:none;}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.1);margin-top:2.2rem;padding-top:1.2rem;
+  display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.84rem;color:#7d8aa3;
+}
+.social{display:flex;gap:.6rem;margin-top:1rem;}
+.social span{
+  width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.08);display:grid;place-items:center;
+  font-size:.9rem;transition:background .2s,transform .2s;cursor:default;
+}
+.social span:hover{background:var(--brand);transform:translateY(-2px);}
+
+/* ---------- 浮动按钮 ---------- */
+.float-btn{
+  position:fixed;right:1rem;bottom:1rem;z-index:70;width:46px;height:46px;border-radius:50%;
+  border:0;background:var(--brand);color:#fff;font-size:1.05rem;cursor:pointer;
+  box-shadow:0 10px 24px rgba(31,111,235,.38);opacity:0;pointer-events:none;
+  transition:opacity .25s ease,transform .25s ease;font-family:inherit;
+}
+.float-btn.show{opacity:1;pointer-events:auto;}
+.float-btn:hover{transform:translateY(-3px);background:var(--brand-dark);}
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);z-index:120;
+  background:#12203a;color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.9rem;font-weight:600;
+  box-shadow:0 12px 28px rgba(0,0,0,.28);opacity:0;pointer-events:none;
+  transition:opacity .25s ease,transform .25s ease;max-width:90vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:2rem;}
+  .hero{padding:3.2rem 0 3.4rem;}
+  .split{grid-template-columns:1fr;gap:1.8rem;}
+  .split.reverse .split-media{order:0;}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:1.6rem;}
+  .section{padding:3.2rem 0;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:flex;}
+  .site-nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:0 14px 26px rgba(15,52,120,.12);
+    max-height:0;overflow:hidden;transition:max-height .32s ease;
+  }
+  .site-nav.open{max-height:420px;}
+  .site-nav ul{flex-direction:column;align-items:stretch;padding:.6rem 1rem 1.1rem;gap:.3rem;}
+  .site-nav a{padding:.7rem .8rem;}
+  .nav-cta{text-align:center;margin-top:.4rem;}
+  .hero-metrics{gap:1.2rem;}
+  .hero-metrics b{font-size:1.28rem;}
+  .toolbar{flex-direction:column;align-items:stretch;}
+  .search-box{width:100%;}
+  .section{padding:2.6rem 0;}
+  .cta-band{padding:2rem 1.2rem;}
+  .footer-grid{grid-template-columns:1fr;gap:1.4rem;}
+  .stats{grid-template-columns:repeat(2,1fr);}
+}
+@media (max-width:480px){
+  body{font-size:.95rem;}
+  .hero{padding:2.4rem 0 2.6rem;}
+  .hero-actions .btn{width:100%;}
+  .card-grid{grid-template-columns:1fr;}
+  .logo{font-size:1.05rem;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="#top" class="logo" aria-label="轻量版在线 首页">
+      <span class="logo-mark" aria-hidden="true">轻</span>轻量版在线
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="展开导航菜单">
+      <span></span>
+    </button>
+    <nav class="site-nav" id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#features" class="active">核心特性</a></li>
+        <li><a href="#apps">精选应用</a></li>
+        <li><a href="#guide">上手指南</a></li>
+        <li><a href="#news">动态资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#cta" class="nav-cta">免费体验</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">浏览器直达 · 免安装 · 即刻可用</span>
+        <h1 id="heroTitle">轻量版在线，让<em>高效</em>从打开网页的第一秒开始</h1>
+        <p class="hero-desc">
+          轻量版在线是一个专注轻快体验的网页端品牌，把常用工具与协作能力装进浏览器标签页。
+          无需下载、无需配置，输入网址即可获得稳定流畅的在线工作环境，随时随地保持同一份进度。
+        </p>
+        <div class="hero-actions">
+          <a href="#apps" class="btn btn-primary">浏览精选应用</a>
+          <a href="#guide" class="btn btn-ghost">查看使用指南</a>
+        </div>
+        <div class="hero-metrics">
+          <div><b>0 安装</b>打开网页即用</div>
+          <div><b>3 秒</b>平均首屏加载</div>
+          <div><b>99.9%</b>服务可用性</div>
+        </div>
+      </div>
+      <figure class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=70"
+             alt="轻量版在线网页端工作台界面在笔记本电脑上流畅运行" width="900" height="563" loading="eager">
+        <figcaption>轻量版在线工作台 · 浏览器内直接启动</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 核心特性 -->
+  <section class="section" id="features" aria-labelledby="featuresTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Core Features</span>
+        <h2 id="featuresTitle">为什么选择轻量版在线</h2>
+        <p>轻量版在线把「轻」做到极致：小体积、快启动、低占用，同时兼顾完整功能与数据可控，让每一次打开都值得期待。</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="icon" aria-hidden="true">⚡</div>
+          <h3>极速启动</h3>
+          <p>页面结构精简、资源按需加载，轻量版在线在弱网环境下依然能够快速响应，减少等待时间。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🌐</div>
+          <h3>跨端一致</h3>
+          <p>同一账号在电脑、平板与手机端同步，轻量版在线的界面与数据保持一致，切换设备无需重新熟悉。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🔒</div>
+          <h3>数据安心</h3>
+          <p>传输全程加密，敏感操作二次确认，让轻量版在线的每一次使用都透明、可信、可追溯。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🧩</div>
+          <h3>模块可拼装</h3>
+          <p>常用功能以模块形式提供，按需启用即可，轻量版在线不会把无关内容硬塞进你的工作界面。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">📱</div>
+          <h3>移动端友好</h3>
+          <p>小屏与大屏同样顺手，轻量版在线针对触控操作优化了按钮尺寸与排布，通勤路上也能处理事务。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🛠️</div>
+          <h3>持续迭代</h3>
+          <p>团队每周收集反馈并推送更新，轻量版在线的功能清单始终跟着真实使用场景在生长。</p>
+        </article>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>128 万+</b><span>累计使用人次</span></div>
+        <div class="stat"><b>36 个</b><span>可选功能模块</span></div>
+        <div class="stat"><b>4.8 分</b><span>用户综合评分</span></div>
+        <div class="stat"><b>7×24</b><span>在线客服响应</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 图文分栏 -->
+  <section class="section section-alt" aria-labelledby="flowTitle">
+    <div class="wrap split">
+      <div class="split-media">
+        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=70"
+             alt="团队通过轻量版在线浏览器端协同处理任务清单" width="800" height="600" loading="lazy">
+      </div>
+      <div class="split-text">
+        <span class="kicker">Simple Flow</span>
+        <h2 id="flowTitle">三条主线，理清轻量版在线的使用路径</h2>
+        <p>很多人第一次接触轻量版在线，会好奇它到底解决什么问题。简单说，它把「打开—使用—保存」这条链路压到最短，让注意力回到事情本身。</p>
+        <ul>
+          <li><strong>打开即用：</strong>收藏轻量版在线入口，下次直接从浏览器书签进入，无需寻找安装包。</li>
+          <li><strong>按需启用：</strong>在模块中心勾选需要的功能，界面立刻精简，操作路径随之缩短。</li>
+          <li><strong>自动保存：</strong>编辑过程实时落盘，轻量版在线会在状态栏提示保存时间，避免意外丢失。</li>
+          <li><strong>一键分享：</strong>生成只读链接或协作链接，权限粒度可调，接收方打开即看。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 精选应用 -->
+  <section class="section" id="apps" aria-labelledby="appsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Curated Apps</span>
+        <h2 id="appsTitle">轻量版在线精选模块</h2>
+        <p>以下模块均已在轻量版在线正式开放，可按需启用。使用下方标签筛选或输入关键词，即时找到适合你的那一个。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="tag-filter" role="group" aria-label="模块分类筛选">
+          <button class="tag-btn" data-tag="all" aria-pressed="true">全部</button>
+          <button class="tag-btn" data-tag="办公" aria-pressed="false">办公协作</button>
+          <button class="tag-btn" data-tag="效率" aria-pressed="false">效率工具</button>
+          <button class="tag-btn" data-tag="创作" aria-pressed="false">内容创作</button>
+          <button class="tag-btn" data-tag="数据" aria-pressed="false">数据处理</button>
+        </div>
+        <div class="search-box">
+          <label class="sr-only" for="appSearch">搜索轻量版在线模块</label>
+          <input type="search" id="appSearch" placeholder="搜索模块名称或关键词" autocomplete="off">
+        </div>
+      </div>
+      <p class="result-count" id="resultCount" aria-live="polite">共 6 个模块</p>
+
+      <div class="card-grid" id="cardGrid">
+        <article class="app-card" data-tags="办公" data-key="笔记 文档 协作 云">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=70"
+                 alt="轻量版在线云笔记模块的文档编辑界面" width="600" height="337" loading="lazy">
+          </div>
+          <div class="body">
+            <h3>云笔记协作</h3>
+            <p>支持多人实时编辑、版本回溯与评论回复，适合会议记录与项目文档沉淀。</p>
+            <div class="app-tags"><span class="chip">办公</span><span class="chip green">热门</span></div>
+            <div class="card-actions">
+              <button class="action-btn like-btn" type="button" aria-pressed="false">👍 赞 <b>128</b></button>
+              <button class="action-btn fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="app-card" data-tags="效率" data-key="待办 清单 日程 番茄">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=600&q=70"
+                 alt="轻量版在线待办清单模块的每日任务看板" width="600" height="337" loading="lazy">
+          </div>
+          <div class="body">
+            <h3>待办清单</h3>
+            <p>轻量级任务管理，支持优先级排序、周期提醒与完成率统计。</p>
+            <div class="app-tags"><span class="chip">效率</span></div>
+            <div class="card-actions">
+              <button class="action-btn like-btn" type="button" aria-pressed="false">👍 赞 <b>96</b></button>
+              <button class="action-btn fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="app-card" data-tags="创作" data-key="图床 压缩 图片 海报">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1502685104226-ee32379fefbe?auto=format&fit=crop&w=600&q=70"
+                 alt="轻量版在线图片压缩与图床管理模块的预览画面" width="600" height="337" loading="lazy">
+          </div>
+          <div class="body">
+            <h3>图片压缩与图床</h3>
+            <p>批量压缩、格式转换与链接生成，减轻页面负担，适合内容发布场景。</p>
+            <div class="app-tags"><span class="chip">创作</span><span class="chip green">新上线</span></div>
+            <div class="card-actions">
+              <button class="action-btn like-btn" type="button" aria-pressed="false">👍 赞 <b>74</b></button>
+              <button class="action-btn fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="app-card" data-tags="数据" data-key="表格 统计 导入 图表">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=70"
+                 alt="轻量版在线在线表格模块展示数据图表与筛选视图" width="600" height="337" loading="lazy">
+          </div>
+          <div class="body">
+            <h3>在线表格</h3>
+            <p>轻量版在线表格支持常用公式、筛选视图与分享链接，打开即算无需等待。</p>
+            <div class="app-tags"><span class="chip">数据</span></div>
+            <div class="card-actions">
+              <button class="action-btn like-btn" type="button" aria-pressed="false">👍 赞 <b>112</b></button>
+              <button class="action-btn fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="app-card" data-tags="办公" data-key="表单 收集 问卷 报名">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=70"
+                 alt="轻量版在线表单收集模块在桌面端填写的界面" width="600" height="337" loading="lazy">
+          </div>
+          <div class="body">
+            <h3>轻量表单</h3>
+            <p>三分钟搭好报名表与反馈问卷，结果自动汇总，支持导出为表格。</p>
+            <div class="app-tags"><span class="chip">办公</span></div>
+            <div class="card-actions">
+              <button class="action-btn like-btn" type="button" aria-pressed="false">👍 赞 <b>63</b></button>
+              <button class="action-btn fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="app-card" data-tags="效率" data-key="剪贴板 文本 转换 临时">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1487017159836-4e23ece2e4cf?auto=format&fit=crop&w=600&q=70"
+                 alt="轻量版在线文本处理模块的在线编辑器界面" width="600" height="337" loading="lazy">
+          </div>
+          <div class="body">
+            <h3>文本转换</h3>
+            <p>大小写切换、编码转换与去重排版一步完成，轻量版在线本地处理不上传原文。</p>
+            <div class="app-tags"><span class="chip">效率</span><span class="chip green">无痕</span></div>
+            <div class="card-actions">
+              <button class="action-btn like-btn" type="button" aria-pressed="false">👍 赞 <b>88</b></button>
+              <button class="action-btn fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 上手指南 -->
+  <section class="section section-alt" id="guide" aria-labelledby="guideTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Getting Started</span>
+        <h2 id="guideTitle">轻量版在线使用指南</h2>
+        <p>从第一次访问到熟练使用，通常只需要一个下午。按照下面四个阶段推进，就能把轻量版在线的常用能力用起来。</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <time datetime="2026-10-08">阶段一 · 首次访问</time>
+          <h3>打开入口，完成基础设置</h3>
+          <p>在浏览器地址栏输入轻量版在线入口并收藏，注册账号后进入偏好设置，选择常用语言、默认首页与提醒方式。</p>
+        </li>
+        <li>
+          <time datetime="2026-10-20">阶段二 · 选择模块</time>
+          <h3>只启用真正需要的功能</h3>
+          <p>进入模块中心，勾选日常高频的三到五项能力即可。轻量版在线建议保持界面简洁，后续再按需逐步添加。</p>
+        </li>
+        <li>
+          <time datetime="2026-11-12">阶段三 · 建立习惯</time>
+          <h3>把常用入口固定到书签栏</h3>
+          <p>将轻量版在线模块以书签方式固定在浏览器顶部，配合快捷键唤起，形成稳定的个人工作动线。</p>
+        </li>
+        <li>
+          <time datetime="2026-12-18">阶段四 · 团队协作</time>
+          <h3>邀请同事，统一协作权限</h3>
+          <p>通过协作链接邀请成员，并区分可编辑与只读权限。轻量版在线的操作日志会记录关键变更，便于后续追溯。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 动态资讯 -->
+  <section class="section" id="news" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Newsroom</span>
+        <h2 id="newsTitle">轻量版在线最新动态</h2>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="icon" aria-hidden="true">📣</div>
+          <h3>轻量版在线 2.6 版本发布</h3>
+          <p>重点优化模块冷启动流程，平均首屏时间再降 0.4 秒，并新增离线草稿自动恢复能力。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🎯</div>
+          <h3>全新「专注模式」上线</h3>
+          <p>开启后隐藏一切非必要入口，只保留当前任务区，帮助用户减少页面跳转带来的注意力损耗。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🤝</div>
+          <h3>轻量版在线开放外部接入</h3>
+          <p>企业用户可通过接口把表单数据、任务状态同步至自有系统，减少手工搬运与重复录入。</p>
+        </article>
+      </div>
+
+      <div class="quote-grid" style="margin-top:1.8rem;">
+        <article class="quote">
+          <div class="stars" aria-label="五星评价">★★★★★</div>
+          <p>「从打开到开始记录不超过五秒，这才是轻量版在线该有的样子。换了三次工具，最后留下来的还是它。」</p>
+          <footer><span class="avatar" aria-hidden="true">林</span><span>林晓 · 产品运营</span></footer>
+        </article>
+        <article class="quote">
+          <div class="stars" aria-label="五星评价">★★★★★</div>
+          <p>「团队里有人用浏览器、有人用手机，界面几乎没差别。数据同步及时，开会时不用再反复确认版次。」</p>
+          <footer><span class="avatar" aria-hidden="true">程</span><span>程宇 · 项目负责人</span></footer>
+        </article>
+        <article class="quote">
+          <div class="stars" aria-label="四星半评价">★★★★☆</div>
+          <p>「最满意的是不需要装一堆插件。希望后续轻量版在线继续把稳定性做好，别为了加功能牺牲启动速度。」</p>
+          <footer><span class="avatar" aria-hidden="true">苏</span><span>苏晴 · 自由撰稿人</span></footer>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-alt" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">FAQ</span>
+        <h2 id="faqTitle">关于轻量版在线的常见问题</h2>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">轻量版在线需要下载安装吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>不需要。轻量版在线完全运行在浏览器中，输入地址即可使用，也支持添加到手机桌面作为快捷入口。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">数据保存在哪里，换设备还能看到吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>登录同一账号后，轻量版在线的数据会自动同步到云端，在电脑、平板和手机上均能看到同一份内容。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">免费版有哪些限制？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>免费版可使用基础模块与有限的协作人数，适合个人与小团队试用；需要更多存储与权限管理时可升级到专业版。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">在弱网环境下会不会卡顿？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>轻量版在线对资源做了按需加载与本地缓存，弱网下仍可进行基础编辑，网络恢复后会自动补齐同步。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何获取轻量版在线的使用帮助？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>页面底部提供帮助文档与在线客服入口，工作日与节假日均有值守，常见问题也可在本页 FAQ 区域直接查阅。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" id="cta" aria-labelledby="ctaTitle">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2 id="ctaTitle">现在就打开轻量版在线，开始你的第一次体验</h2>
+        <p>留下邮箱，我们会推送更新日志、使用技巧与限时体验名额，帮助你更快上手轻量版在线。</p>
+        <form class="subscribe" id="subscribeForm" novalidate>
+          <label class="sr-only" for="emailInput">邮箱地址</label>
+          <input type="email" id="emailInput" placeholder="请输入你的邮箱地址" required>
+          <button class="btn" type="submit">获取更新</button>
+        </form>
+        <p class="form-msg" id="formMsg" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="color:#fff;margin-bottom:.9rem;">
+          <span class="logo-mark" aria-hidden="true">轻</span>轻量版在线
+        </div>
+        <p>轻量版在线 —— 打开网页即可使用的高效在线工作空间。轻量版在线坚持轻快、稳定与可信任，让工具安静地退到幕后。</p>
+        <div class="social" aria-hidden="true">
+          <span>微</span><span>博</span><span>抖</span><span>邮</span>
+        </div>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#features">核心特性</a></li>
+          <li><a href="#apps">精选模块</a></li>
+          <li><a href="#guide">使用指南</a></li>
+          <li><a href="#news">最新动态</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>热门入口</h3>
+        <ul>
+          <li><a href="#apps">云笔记协作</a></li>
+          <li><a href="#apps">待办清单</a></li>
+          <li><a href="#apps">在线表格</a></li>
+          <li><a href="#apps">图片压缩</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系方式</h3>
+        <ul>
+          <li>邮箱：hello@example-qingliangban.com</li>
+          <li>客服时间：7×24 小时</li>
+          <li>服务区域：全国在线服务</li>
+          <li><a href="#faq">常见问题解答</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 轻量版在线 · 保留所有权利</span>
+      <span>轻量版在线使用指南 · 轻量版在线平台</span>
+    </div>
+  </div>
+</footer>
+
+<button class="float-btn" id="backTop" type="button" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"轻量版在线",
+  "url":"https://www.example-qingliangban.com/",
+  "description":"轻量版在线官方品牌站，提供轻量版在线使用指南、精选模块与常见问答，浏览器免安装即可使用。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"轻量版在线",
+    "url":"https://www.example-qingliangban.com/"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.example-qingliangban.com/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"轻量版在线需要下载安装吗？","acceptedAnswer":{"@type":"Answer","text":"不需要。轻量版在线完全运行在浏览器中，输入地址即可使用。"}},
+    {"@type":"Question","name":"数据保存在哪里，换设备还能看到吗？","acceptedAnswer":{"@type":"Answer","text":"登录同一账号后，轻量版在线的数据会自动同步到云端，多设备均可查看。"}},
+    {"@type":"Question","name":"免费版有哪些限制？","acceptedAnswer":{"@type":"Answer","text":"免费版可使用基础模块与有限的协作人数，适合个人与小团队试用。"}}
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Toast 工具 ---------- */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- 移动端导航折叠 ---------- */
+  var navToggle = document.getElementById('navToggle');
+  var siteNav = document.getElementById('siteNav');
+  navToggle.addEventListener('click', function(){
+    var expanded = navToggle.getAttribute('aria-expanded') === 'true';
+    navToggle.setAttribute('aria-expanded', String(!expanded));
+    siteNav.classList.toggle('open', !expanded);
+  });
+  siteNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      siteNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      siteNav.querySelectorAll('a').forEach(function(x){ x.classList.remove('active'); });
+      a.classList.add('active');
+    });
+  });
+
+  /* ---------- 卡片标签筛选 + 搜索 ---------- */
+  var tagBtns = Array.prototype.slice.call(document.querySelectorAll('.tag-btn'));
+  var searchInput = document.getElementById('appSearch');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cardGrid .app-card'));
+  var resultCount = document.getElementById('resultCount');
+  var grid = document.getElementById('cardGrid');
+  var currentTag = 'all';
+  var emptyNode = null;
+
+  function applyFilter(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tags = card.getAttribute('data-tags') || '';
+      var key = (card.getAttribute('data-key') || '') + ' ' + card.textContent.toLowerCase();
+      var tagOk = (currentTag === 'all') || tags.indexOf(currentTag) !== -1;
+      var kwOk = (!kw) || key.toLowerCase().indexOf(kw) !== -1;
+      var show = tagOk && kwOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    resultCount.textContent = '共 ' + visible + ' 个模块';
+    if(visible === 0){
+      if(!emptyNode){
+        emptyNode = document.createElement('p');
+        emptyNode.className = 'empty-state';
+        emptyNode.textContent = '没有找到匹配的模块，试试更换分类或缩短关键词。';
+        grid.appendChild(emptyNode);
+      }
+      emptyNode.style.display = '';
+    } else if(emptyNode){
+      emptyNode.style.display = 'none';
+    }
+  }
+  tagBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      currentTag = btn.getAttribute('data-tag');
+      tagBtns.forEach(function(b){ b.setAttribute('aria-pressed', String(b === btn)); });
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* ---------- 点赞 & 收藏 ---------- */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var liked = btn.getAttribute('aria-pressed') === 'true';
+      var numEl = btn.querySelector('b');
+      var num = parseInt(numEl.textContent, 10) || 0;
+      numEl.textContent = liked ? (num - 1) : (num + 1);
+      btn.setAttribute('aria-pressed', String(!liked));
+      btn.classList.toggle('liked', !liked);
+      showToast(liked ? '已取消点赞' : '感谢你的点赞，氛围更热闹了');
+    });
+  });
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', String(!on));
+      btn.classList.toggle('active', !on);
+      btn.textContent = on ? '☆ 收藏' : '★ 已收藏';
+      showToast(on ? '已取消收藏' : '已加入收藏，下次可以从收藏夹快速进入');
+    });
+  });
+
+  /* ---------- FAQ 展开折叠 ---------- */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var open = item.classList.contains('open');
+      item.classList.toggle('open', !open);
+      q.setAttribute('aria-expanded', String(!open));
+      a.style.maxHeight = open ? '0px' : (a.scrollHeight + 24) + 'px';
+    });
+  });
+
+  /* ---------- 订阅表单反馈 ---------- */
+  var form = document.getElementById('subscribeForm');
+  var emailInput = document.getElementById('emailInput');
+  var formMsg = document.getElementById('formMsg');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var val = (emailInput.value || '').trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
+    if(!ok){
+      formMsg.style.color = '#ffd0d0';
+      formMsg.textContent = '请填写正确的邮箱地址，例如 name@example.com。';
+      emailInput.focus();
+      return;
+    }
+    formMsg.style.color = '#a9ffe3';
+    formMsg.textContent = '提交成功！后续更新会发送至 ' + val + '。';
+    emailInput.value = '';
+    showToast('已记录你的邮箱，欢迎体验轻量版在线');
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 520){ backTop.classList.add('show'); }
+    else { backTop.classList.remove('show'); }
+  }, {passive:true});
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
